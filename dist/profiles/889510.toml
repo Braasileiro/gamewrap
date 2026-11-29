@@ -1,0 +1,8 @@
+# SENRAN KAGURA Burst Re:Newal
+[config]
+mangohud = "env"
+vrr = "automatic"
+
+[env]
+WINEDLLOVERRIDES = "winmm=n,b"
+NVPRESENT_ENABLE_SMOOTH_MOTION = 1

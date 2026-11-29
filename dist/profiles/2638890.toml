@@ -1,0 +1,4 @@
+# Onimusha: Way of the Sword
+[config]
+mangohud = "env"
+vrr = "automatic"
