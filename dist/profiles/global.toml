@@ -17,5 +17,8 @@ vrr_output = "active-output"
 # Hide Steam identification from Proton. Values: true or false.
 hide_steam = false
 
+# Remove variables inherited from the launcher. Game profiles can also remove values set here.
+# unset_env = ["EXAMPLE_VARIABLE"]
+
 # Environment paths may start with "@home" or "@target-dir".
 # Add game environment variables under an [env] table.

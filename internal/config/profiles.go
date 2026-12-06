@@ -18,6 +18,7 @@ type ProfileConfig struct {
 	VRR        *VRRMode
 	VRROutput  *string
 	HideSteam  *bool
+	UnsetEnv   []string
 }
 
 type GameProfile struct {
@@ -27,12 +28,13 @@ type GameProfile struct {
 
 type profileDocument struct {
 	Config struct {
-		Executable *string `toml:"executable"`
-		GameMode   *bool   `toml:"gamemode"`
-		MangoHud   *string `toml:"mangohud"`
-		VRR        *string `toml:"vrr"`
-		VRROutput  *string `toml:"vrr_output"`
-		HideSteam  *bool   `toml:"hide_steam"`
+		Executable *string  `toml:"executable"`
+		GameMode   *bool    `toml:"gamemode"`
+		MangoHud   *string  `toml:"mangohud"`
+		VRR        *string  `toml:"vrr"`
+		VRROutput  *string  `toml:"vrr_output"`
+		HideSteam  *bool    `toml:"hide_steam"`
+		UnsetEnv   []string `toml:"unset_env"`
 	} `toml:"config"`
 	Env map[string]any `toml:"env"`
 }
@@ -109,6 +111,7 @@ func readProfile(path string) (GameProfile, error) {
 			GameMode:   document.Config.GameMode,
 			VRROutput:  document.Config.VRROutput,
 			HideSteam:  document.Config.HideSteam,
+			UnsetEnv:   document.Config.UnsetEnv,
 		},
 		Env: make(map[string]string, len(document.Env)),
 	}
@@ -137,6 +140,12 @@ func readProfile(path string) (GameProfile, error) {
 		}
 
 		profile.Config.VRR = &mode
+	}
+
+	for _, name := range profile.Config.UnsetEnv {
+		if name == "" || strings.ContainsAny(name, "=\x00") {
+			return GameProfile{}, fmt.Errorf("unset_env: invalid environment variable name %q", name)
+		}
 	}
 
 	for name, value := range document.Env {
@@ -200,6 +209,12 @@ func mergeProfile(target *GameProfile, source GameProfile) {
 
 	if source.Config.HideSteam != nil {
 		target.Config.HideSteam = source.Config.HideSteam
+	}
+
+	// Remove earlier values before applying this profile's assignments.
+	target.Config.UnsetEnv = append(target.Config.UnsetEnv, source.Config.UnsetEnv...)
+	for _, name := range source.Config.UnsetEnv {
+		delete(target.Env, name)
 	}
 
 	maps.Copy(target.Env, source.Env)

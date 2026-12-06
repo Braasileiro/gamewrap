@@ -3,6 +3,8 @@ package main
 import (
 	"reflect"
 	"testing"
+
+	"gamewrap/internal/config"
 )
 
 func TestParseInvocationOptions(t *testing.T) {
@@ -38,8 +40,11 @@ func TestParseInvocationOptionsRequiresSeparator(t *testing.T) {
 }
 
 func TestResolvedUtilityEnvironmentPrecedence(t *testing.T) {
-	inherited := []string{"INHERITED=kept", "SHARED=inherited"}
-	profile := map[string]string{"PROFILE_ONLY": "enabled", "SHARED": "profile"}
+	inherited := []string{"INHERITED=kept", "REMOVED=1", "SHARED=inherited"}
+	profile := config.GameProfile{
+		Config: config.ProfileConfig{UnsetEnv: []string{"REMOVED"}},
+		Env:    map[string]string{"PROFILE_ONLY": "enabled", "SHARED": "profile"},
+	}
 	command := map[string]string{"COMMAND_ONLY": "enabled", "SHARED": "command"}
 
 	got := resolvedUtilityEnvironment(inherited, profile, command)

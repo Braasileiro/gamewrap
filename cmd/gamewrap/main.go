@@ -14,7 +14,7 @@ import (
 	gameprocess "gamewrap/internal/process"
 )
 
-const version = "2.1.3"
+const version = "2.2.0"
 
 func main() {
 	os.Exit(run())
@@ -120,7 +120,7 @@ func runUtility(options invocationOptions, args, inheritedEnvironment []string, 
 	}
 
 	started := time.Now()
-	utilityEnvironment := resolvedUtilityEnvironment(inheritedEnvironment, profile.Env, options.environment)
+	utilityEnvironment := resolvedUtilityEnvironment(inheritedEnvironment, profile, options.environment)
 	code := gameprocess.Run(args, invocation.UtilityEnvironment(utilityEnvironment), logger)
 	logger.Printf("utility exited: name=%s status=%d duration=%s", options.utility, code, elapsedTime(started))
 	return code
@@ -217,8 +217,8 @@ func runGame(options invocationOptions, args, inheritedEnvironment []string, log
 	return code
 }
 
-func resolvedUtilityEnvironment(inherited []string, profile, command map[string]string) []string {
-	environment := config.EnvironmentWithOverrides(inherited, profile)
+func resolvedUtilityEnvironment(inherited []string, profile config.GameProfile, command map[string]string) []string {
+	environment := config.EnvironmentWithOverrides(profile.FilterInheritedEnvironment(inherited), profile.Env)
 	return config.EnvironmentWithOverrides(environment, command)
 }
 

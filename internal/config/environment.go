@@ -95,6 +95,15 @@ func joinTokenPath(base, suffix string) string {
 	return filepath.Join(base, suffix)
 }
 
+// FilterInheritedEnvironment removes variables unset by the loaded profiles.
+func (profile GameProfile) FilterInheritedEnvironment(environment []string) []string {
+	if len(profile.Config.UnsetEnv) == 0 {
+		return environment
+	}
+
+	return envWithout(environment, profile.Config.UnsetEnv...)
+}
+
 func envWithout(environment []string, names ...string) []string {
 	filtered := make([]string, 0, len(environment))
 	for _, entry := range environment {

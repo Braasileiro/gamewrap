@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"slices"
 )
 
 type RuntimeConfig struct {
@@ -15,6 +16,7 @@ type RuntimeConfig struct {
 
 // ResolveRuntimeConfig applies profiles over inherited values, followed by command overrides.
 func ResolveRuntimeConfig(profile GameProfile, environment []string, environmentOverrides map[string]string, hideSteamOverride *bool) (RuntimeConfig, []error) {
+	environment = profile.FilterInheritedEnvironment(environment)
 	resolvedSettings, settingErrors := settingsForGame(profile, environment, environmentOverrides)
 	gameMode, gameModeError := resolveGameMode(profile, environment, environmentOverrides)
 	if gameModeError != nil {
@@ -78,7 +80,11 @@ func resolveGameMode(profile GameProfile, inherited []string, overrides map[stri
 
 // ResolveExecutable applies the executable override precedence without resolving other settings.
 func ResolveExecutable(profile GameProfile, inherited []string, overrides map[string]string) string {
-	executable, _ := environmentLookup(inherited, "GW_EXECUTABLE")
+	var executable string
+	if !slices.Contains(profile.Config.UnsetEnv, "GW_EXECUTABLE") {
+		executable, _ = environmentLookup(inherited, "GW_EXECUTABLE")
+	}
+
 	if profile.Config.Executable != nil {
 		executable = *profile.Config.Executable
 	}

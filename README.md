@@ -88,6 +88,16 @@ Later values override earlier ones. Missing profiles are ignored. Invalid profil
 the error is logged without preventing the game from starting. Profile environment values replace
 variables already supplied by Steam, including compatibility paths.
 
+Use `[config].unset_env` to remove variables from the inherited environment or earlier profiles.
+Each profile applies its removals before its own `[env]` values. A later profile or `--env` can set
+the same variable again. For example, a game profile can allow lsfg-vk to load when the launcher
+supplies `DISABLE_LSFGVK=1`:
+
+```toml
+[config]
+unset_env = ["DISABLE_LSFGVK"]
+```
+
 The executable profile name comes from the actual game target. Gamewrap skips Proton and Steam Linux
 Runtime wrappers such as `steam-launch-wrapper`, `reaper`, `_v2-entry-point`, and
 `scout-on-soldier-entry-point-v2` before selecting the profile.
