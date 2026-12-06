@@ -5,4 +5,3 @@ vrr = "automatic"
 
 [env]
 WINEDLLOVERRIDES = "winmm=n,b"
-NVPRESENT_ENABLE_SMOOTH_MOTION = 1

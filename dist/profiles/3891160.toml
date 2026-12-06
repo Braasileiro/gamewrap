@@ -1,0 +1,4 @@
+# CRYMELIGHT
+[config]
+mangohud = "env"
+vrr = "automatic"
