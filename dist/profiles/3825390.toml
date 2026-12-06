@@ -4,6 +4,4 @@ mangohud = "env"
 vrr = "automatic"
 
 [env]
-WINEDLLOVERRIDES = "d3d11=n,b"
-ENABLE_VKBASALT = 1
-VKBASALT_CONFIG_FILE = "@home/Git/Me/reshade-presets/vkBasalt/SMAA.conf"
+WINEDLLOVERRIDES = "d3d11,dxgi=n,b"
