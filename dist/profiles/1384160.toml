@@ -1,0 +1,7 @@
+# GUILTY GEAR -STRIVE-
+[config]
+mangohud = "env"
+vrr = "automatic"
+
+[env]
+WINEDLLOVERRIDES = "xapofx1_5=n,b"

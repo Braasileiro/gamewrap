@@ -1,0 +1,4 @@
+# Street Fighter 6
+[config]
+mangohud = "env"
+vrr = "automatic"
