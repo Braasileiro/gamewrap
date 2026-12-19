@@ -1,0 +1,7 @@
+# Tales of ARISE
+[config]
+mangohud = "env"
+vrr = "automatic"
+
+[env]
+WINEDLLOVERRIDES = "xinput1_3,winmm=n,b"

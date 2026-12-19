@@ -2,3 +2,6 @@
 [config]
 mangohud = "env"
 vrr = "automatic"
+
+[env]
+WINEDLLOVERRIDES = "dxgi=n,b"
